@@ -1,0 +1,459 @@
+[
+  {
+    "id": 1,
+    "question": "What is the total revenue and profit across all orders?",
+    "answer": "Comparison across 5 region segments shows **South** leads with **158094.06** in revenue.",
+    "verification_status": "VERIFIED",
+    "confidence_score": 1.0,
+    "plan": {
+      "intent": "group_comparison",
+      "metrics": [
+        "revenue",
+        "profit"
+      ],
+      "dimensions": [
+        "region"
+      ],
+      "filters": [],
+      "aggregation": "sum",
+      "sort": "descending",
+      "limit": null,
+      "time_column": "date",
+      "time_grain": null,
+      "secondary_metrics": [],
+      "visualization": "bar",
+      "reasoning_summary": "Heuristic analysis plan created for query: intent 'group_comparison', aggregating '['revenue', 'profit']' over '['region']'."
+    },
+    "evidence_rows": 5,
+    "evidence_preview": [
+      {
+        "region": "South",
+        "revenue": 158094.06,
+        "profit": 61321.27
+      },
+      {
+        "region": "North",
+        "revenue": 144429.55,
+        "profit": 54847.61
+      },
+      {
+        "region": "West",
+        "revenue": 73726.85,
+        "profit": 27636.98
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "id": 2,
+    "question": "Which region generated the most revenue?",
+    "answer": "**South** ranked fastest/highest with a total revenue of **158094.06**, followed by **North** (**144429.55**).",
+    "verification_status": "VERIFIED",
+    "confidence_score": 1.0,
+    "plan": {
+      "intent": "ranking",
+      "metrics": [
+        "revenue"
+      ],
+      "dimensions": [
+        "region"
+      ],
+      "filters": [],
+      "aggregation": "sum",
+      "sort": "descending",
+      "limit": 5,
+      "time_column": "date",
+      "time_grain": null,
+      "secondary_metrics": [],
+      "visualization": "bar",
+      "reasoning_summary": "Heuristic analysis plan created for query: intent 'ranking', aggregating '['revenue']' over '['region']'."
+    },
+    "evidence_rows": 5,
+    "evidence_preview": [
+      {
+        "region": "South",
+        "revenue": 158094.06
+      },
+      {
+        "region": "North",
+        "revenue": 144429.55
+      },
+      {
+        "region": "West",
+        "revenue": 73726.85
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "id": 3,
+    "question": "What were the top 3 products by profit in the Electronics category?",
+    "answer": "**Electronics** ranked fastest/highest with a total profit of **33505.979999999996**, followed by **Electronics** (**26264.93**).",
+    "verification_status": "VERIFIED",
+    "confidence_score": 1.0,
+    "plan": {
+      "intent": "ranking",
+      "metrics": [
+        "profit"
+      ],
+      "dimensions": [
+        "category",
+        "product"
+      ],
+      "filters": [],
+      "aggregation": "sum",
+      "sort": "descending",
+      "limit": 3,
+      "time_column": "date",
+      "time_grain": null,
+      "secondary_metrics": [],
+      "visualization": "bar",
+      "reasoning_summary": "Heuristic analysis plan created for query: intent 'ranking', aggregating '['profit']' over '['category', 'product']'."
+    },
+    "evidence_rows": 3,
+    "evidence_preview": [
+      {
+        "category": "Electronics",
+        "product": "Wireless Earbuds",
+        "profit": 33505.979999999996
+      },
+      {
+        "category": "Electronics",
+        "product": "4K Monitor 27in",
+        "profit": 26264.93
+      },
+      {
+        "category": "Electronics",
+        "product": "Pro Laptop 15",
+        "profit": 23768.26
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "id": 4,
+    "question": "Compare revenue across customer segments.",
+    "answer": "Comparison across 5 region segments shows **South** leads with **158094.06** in revenue.",
+    "verification_status": "VERIFIED",
+    "confidence_score": 1.0,
+    "plan": {
+      "intent": "group_comparison",
+      "metrics": [
+        "revenue"
+      ],
+      "dimensions": [
+        "region"
+      ],
+      "filters": [],
+      "aggregation": "sum",
+      "sort": "descending",
+      "limit": null,
+      "time_column": "date",
+      "time_grain": null,
+      "secondary_metrics": [],
+      "visualization": "bar",
+      "reasoning_summary": "Heuristic analysis plan created for query: intent 'group_comparison', aggregating '['revenue']' over '['region']'."
+    },
+    "evidence_rows": 5,
+    "evidence_preview": [
+      {
+        "region": "South",
+        "revenue": 158094.06
+      },
+      {
+        "region": "North",
+        "revenue": 144429.55
+      },
+      {
+        "region": "West",
+        "revenue": 73726.85
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "id": 5,
+    "question": "What percentage of total revenue comes from Electronics?",
+    "answer": "**South** accounts for the largest share at **32.07%** of total revenue.",
+    "verification_status": "VERIFIED",
+    "confidence_score": 1.0,
+    "plan": {
+      "intent": "percentage_share",
+      "metrics": [
+        "revenue"
+      ],
+      "dimensions": [
+        "region"
+      ],
+      "filters": [],
+      "aggregation": "sum",
+      "sort": "descending",
+      "limit": null,
+      "time_column": "date",
+      "time_grain": null,
+      "secondary_metrics": [],
+      "visualization": "pie",
+      "reasoning_summary": "Heuristic analysis plan created for query: intent 'percentage_share', aggregating '['revenue']' over '['region']'."
+    },
+    "evidence_rows": 5,
+    "evidence_preview": [
+      {
+        "region": "South",
+        "revenue": 158094.06,
+        "revenue_share_pct": 32.07
+      },
+      {
+        "region": "North",
+        "revenue": 144429.55,
+        "revenue_share_pct": 29.3
+      },
+      {
+        "region": "West",
+        "revenue": 73726.85,
+        "revenue_share_pct": 14.96
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "id": 6,
+    "question": "Show the trend in monthly revenue over time.",
+    "answer": "Calculated analytical query over 150 rows:\n- **2026-01**: 100908.94\n- **2026-05**: 95769.56999999999\n- **2026-03**: 90878.79000000001",
+    "verification_status": "VERIFIED",
+    "confidence_score": 1.0,
+    "plan": {
+      "intent": "time_trend",
+      "metrics": [
+        "revenue"
+      ],
+      "dimensions": [
+        "period"
+      ],
+      "filters": [],
+      "aggregation": "sum",
+      "sort": "descending",
+      "limit": null,
+      "time_column": "date",
+      "time_grain": "month",
+      "secondary_metrics": [],
+      "visualization": "line",
+      "reasoning_summary": "Heuristic analysis plan created for query: intent 'time_trend', aggregating '['revenue']' over '['date']'."
+    },
+    "evidence_rows": 6,
+    "evidence_preview": [
+      {
+        "period": "2026-01",
+        "revenue": 100908.94
+      },
+      {
+        "period": "2026-05",
+        "revenue": 95769.56999999999
+      },
+      {
+        "period": "2026-03",
+        "revenue": 90878.79000000001
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "id": 7,
+    "question": "Which month grew fastest in revenue?",
+    "answer": "**2026-05** recorded the fastest growth with a **80.87%** change in revenue.",
+    "verification_status": "VERIFIED",
+    "confidence_score": 1.0,
+    "plan": {
+      "intent": "growth_rate",
+      "metrics": [
+        "revenue"
+      ],
+      "dimensions": [
+        "period"
+      ],
+      "filters": [],
+      "aggregation": "sum",
+      "sort": "descending",
+      "limit": null,
+      "time_column": "date",
+      "time_grain": "month",
+      "secondary_metrics": [],
+      "visualization": "line",
+      "reasoning_summary": "Heuristic analysis plan created for query: intent 'growth_rate', aggregating '['revenue']' over '['date']'."
+    },
+    "evidence_rows": 6,
+    "evidence_preview": [
+      {
+        "period": "2026-01",
+        "revenue": 100908.94,
+        "revenue_change": null,
+        "revenue_growth_pct": null
+      },
+      {
+        "period": "2026-05",
+        "revenue": 95769.56999999999,
+        "revenue_change": 42821.04999999999,
+        "revenue_growth_pct": 80.87
+      },
+      {
+        "period": "2026-03",
+        "revenue": 90878.79000000001,
+        "revenue_change": 12939.560000000012,
+        "revenue_growth_pct": 16.6
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "id": 8,
+    "question": "What is the distribution of unit prices?",
+    "answer": "Calculated analytical query over 150 rows:\n- **South**: 158094.06\n- **North**: 144429.55\n- **West**: 73726.85",
+    "verification_status": "VERIFIED",
+    "confidence_score": 1.0,
+    "plan": {
+      "intent": "distribution",
+      "metrics": [
+        "revenue"
+      ],
+      "dimensions": [
+        "region"
+      ],
+      "filters": [],
+      "aggregation": "sum",
+      "sort": "descending",
+      "limit": null,
+      "time_column": "date",
+      "time_grain": null,
+      "secondary_metrics": [],
+      "visualization": "histogram",
+      "reasoning_summary": "Heuristic analysis plan created for query: intent 'distribution', aggregating '['revenue']' over '['region']'."
+    },
+    "evidence_rows": 5,
+    "evidence_preview": [
+      {
+        "region": "South",
+        "revenue": 158094.06
+      },
+      {
+        "region": "North",
+        "revenue": 144429.55
+      },
+      {
+        "region": "West",
+        "revenue": 73726.85
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "id": 9,
+    "question": "Are there any unusual or outlier transactions in revenue?",
+    "answer": "Calculated analytical query over 150 rows:\n- **Central**: 17514.25\n- **West**: 14645.96\n- **South**: 13586.76",
+    "verification_status": "VERIFIED",
+    "confidence_score": 1.0,
+    "plan": {
+      "intent": "outlier_detection",
+      "metrics": [
+        "revenue"
+      ],
+      "dimensions": [
+        "region"
+      ],
+      "filters": [],
+      "aggregation": "sum",
+      "sort": "descending",
+      "limit": null,
+      "time_column": "date",
+      "time_grain": null,
+      "secondary_metrics": [],
+      "visualization": "scatter",
+      "reasoning_summary": "Heuristic analysis plan created for query: intent 'outlier_detection', aggregating '['revenue']' over '['region']'."
+    },
+    "evidence_rows": 9,
+    "evidence_preview": [
+      {
+        "order_id": "ORD-1083",
+        "date": "2026-05-26 00:00:00",
+        "region": "Central",
+        "category": "Electronics",
+        "product": "Pro Laptop 15",
+        "units": 17,
+        "unit_price": 1030.25,
+        "revenue": 17514.25,
+        "cost": 11384.26,
+        "profit": 6129.99,
+        "customer_segment": "Corporate",
+        "period": "2026-05-26"
+      },
+      {
+        "order_id": "ORD-1132",
+        "date": "2026-03-31 00:00:00",
+        "region": "West",
+        "category": "Electronics",
+        "product": "Pro Laptop 15",
+        "units": 19,
+        "unit_price": 770.84,
+        "revenue": 14645.96,
+        "cost": 9519.87,
+        "profit": 5126.09,
+        "customer_segment": "Consumer",
+        "period": "2026-03-31"
+      },
+      {
+        "order_id": "ORD-1029",
+        "date": "2026-06-10 00:00:00",
+        "region": "South",
+        "category": "Furniture",
+        "product": "Executive Desk",
+        "units": 18,
+        "unit_price": 754.82,
+        "revenue": 13586.76,
+        "cost": 8152.06,
+        "profit": 5434.7,
+        "customer_segment": "Consumer",
+        "period": "2026-06-10"
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "id": 10,
+    "question": "Which region generated the highest average profit for Corporate customers?",
+    "answer": "**South** ranked fastest/highest with a total profit of **1533.0317499999999**, followed by **West** (**1454.5778947368422**).",
+    "verification_status": "VERIFIED",
+    "confidence_score": 1.0,
+    "plan": {
+      "intent": "ranking",
+      "metrics": [
+        "profit"
+      ],
+      "dimensions": [
+        "region"
+      ],
+      "filters": [],
+      "aggregation": "mean",
+      "sort": "descending",
+      "limit": 5,
+      "time_column": "date",
+      "time_grain": null,
+      "secondary_metrics": [],
+      "visualization": "bar",
+      "reasoning_summary": "Heuristic analysis plan created for query: intent 'ranking', aggregating '['profit']' over '['region']'."
+    },
+    "evidence_rows": 5,
+    "evidence_preview": [
+      {
+        "region": "South",
+        "profit": 1533.0317499999999
+      },
+      {
+        "region": "West",
+        "profit": 1454.5778947368422
+      },
+      {
+        "region": "Central",
+        "profit": 1163.6055555555556
+      }
+    ],
+    "warnings": []
+  }
+]
